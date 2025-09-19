@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tutorial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin: 25px 0 15px;
+            color: #2575fc;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+            color: #6a11cb;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .example-output {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        .interactive-demo {
+            background-color: #eef5ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #1c64e0;
+        }
+        
+        input, select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .nav-btn {
+            background: #6a11cb;
+        }
+        
+        .nav-btn:hover {
+            background: #550db0;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-js"></i> JavaScript Tutorial</h1>
+            <p>Learn JavaScript with interactive examples</p>
+        </header>
+        
+        <section>
+            <p class="intro">
+                JavaScript is a powerful programming language that can add interactivity to a website. 
+                It is one of the core technologies of the web, along with HTML and CSS.
+            </p>
+            
+            <div class="nav">
+                <button class="nav-btn" onclick="showSection('basics')">JavaScript Basics</button>
+                <button class="nav-btn" onclick="showSection('functions')">Functions</button>
+                <button class="nav-btn" onclick="showSection('dom')">DOM Manipulation</button>
+                <button class="nav-btn" onclick="showSection('events')">Event Handling</button>
+            </div>
+            
+            <div id="basics" class="section">
+                <h2>JavaScript Basics</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Variables</h3>
+                        <div class="code-example">
+                            // Declaring variables<br>
+                            let message = "Hello, World!";<br>
+                            const pi = 3.14159;<br>
+                            var count = 10;<br><br>
+                            // Outputting variables<br>
+                            console.log(message);
+                        </div>
+                        <button onclick="runVariableDemo()">Run Variable Demo</button>
+                        <div class="example-output" id="variable-output"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Data Types</h3>
+                        <div class="code-example">
+                            // String<br>
+                            let name = "John";<br>
+                            // Number<br>
+                            let age = 30;<br>
+                            // Boolean<br>
+                            let isStudent = true;<br>
+                            // Array<br>
+                            let colors = ["red", "green", "blue"];<br>
+                            // Object<br>
+                            let person = {<br>
+                            &nbsp;&nbsp;firstName: "Jane",<br>
+                            &nbsp;&nbsp;lastName: "Doe"<br>
+                            };
+                        </div>
+                        <button onclick="runDataTypesDemo()">Run Data Types Demo</button>
+                        <div class="example-output" id="datatypes-output"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Operators</h3>
+                        <div class="code-example">
+                            // Arithmetic operators<br>
+                            let sum = 5 + 3;<br>
+                            let product = 4 * 7;<br><br>
+                            // Comparison operators<br>
+                            let isEqual = (5 == "5"); // true<br>
+                            let isStrictEqual = (5 === "5"); // false<br><br>
+                            // Logical operators<br>
+                            let andResult = (true && false); // false<br>
+                            let orResult = (true || false); // true
+                        </div>
+                        <button onclick="runOperatorsDemo()">Run Operators Demo</button>
+                        <div class="example-output" id="operators-output"></div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h3>Interactive Calculator</h3>
+                    <p>Enter two numbers and select an operation:</p>
+                    <input type="number" id="num1" placeholder="First number">
+                    <input type="number" id="num2" placeholder="Second number">
+                    <select id="operation">
+                        <option value="add">Addition (+)</option>
+                        <option value="subtract">Subtraction (-)</option>
+                        <option value="multiply">Multiplication (*)</option>
+                        <option value="divide">Division (/)</option>
+                    </select>
+                    <button onclick="calculate()">Calculate</button>
+                    <div class="example-output" id="calc-output">Result will appear here</div>
+                </div>
+            </div>
+            
+            <div id="functions" class="section" style="display:none">
+                <h2>Functions</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Function Declaration</h3>
+                        <div class="code-example">
+                            function greet(name) {<br>
+                            &nbsp;&nbsp;return "Hello, " + name + "!";<br>
+                            }<br><br>
+                            // Function call<br>
+                            let greeting = greet("Alice");
+                        </div>
+                        <button onclick="runFunctionDemo()">Run Function Demo</button>
+                        <div class="example-output" id="function-output"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Arrow Functions</h3>
+                        <div class="code-example">
+                            // Traditional function<br>
+                            function multiply(a, b) {<br>
+                            &nbsp;&nbsp;return a * b;<br>
+                            }<br><br>
+                            // Arrow function<br>
+                            const multiplyArrow = (a, b) => a * b;<br><br>
+                            // Usage<br>
+                            let result = multiplyArrow(5, 3);
+                        </div>
+                        <button onclick="runArrowFunctionDemo()">Run Arrow Function Demo</button>
+                        <div class="example-output" id="arrow-function-output"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Callback Functions</h3>
+                        <div class="code-example">
+                            function processArray(arr, callback) {<br>
+                            &nbsp;&nbsp;let result = [];<br>
+                            &nbsp;&nbsp;for (let i = 0; i < arr.length; i++) {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;result.push(callback(arr[i]));<br>
+                            &nbsp;&nbsp;}<br>
+                            &nbsp;&nbsp;return result;<br>
+                            }<br><br>
+                            // Usage<br>
+                            let numbers = [1, 2, 3, 4];<br>
+                            let squares = processArray(numbers, x => x * x);
+                        </div>
+                        <button onclick="runCallbackDemo()">Run Callback Demo</button>
+                        <div class="example-output" id="callback-output"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="dom" class="section" style="display:none">
+                <h2>DOM Manipulation</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Selecting Elements</h3>
+                        <div class="code-example">
+                            // Select by ID<br>
+                            let header = document.getElementById("header");<br><br>
+                            // Select by class<br>
+                            let items = document.getElementsByClassName("item");<br><br>
+                            // Select by tag name<br>
+                            let paragraphs = document.getElementsByTagName("p");<br><br>
+                            // Query selector<br>
+                            let firstItem = document.querySelector(".item");<br>
+                            let allItems = document.querySelectorAll(".item");
+                        </div>
+                        <button onclick="runSelectingDemo()">Run Selecting Demo</button>
+                        <div class="example-output" id="selecting-output"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Modifying Elements</h3>
+                        <div class="code-example">
+                            // Changing text content<br>
+                            let element = document.getElementById("demo");<br>
+                            element.textContent = "New text";<br><br>
+                            // Changing HTML content<br>
+                            element.innerHTML = "&lt;strong&gt;Bold text&lt;/strong&gt;";<br><br>
+                            // Changing styles<br>
+                            element.style.color = "blue";<br>
+                            element.style.fontSize = "20px";<br><br>
+                            // Adding/removing classes<br>
+                            element.classList.add("highlight");<br>
+                            element.classList.remove("old-class");
+                        </div>
+                        <button onclick="runModifyingDemo()">Run Modifying Demo</button>
+                        <div class="example-output" id="modifying-output">
+                            This is a demo element. Click the button to modify me.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Creating Elements</h3>
+                        <div class="code-example">
+                            // Create new element<br>
+                            let newDiv = document.createElement("div");<br>
+                            newDiv.textContent = "I'm a new div!";<br>
+                            newDiv.className = "my-div";<br><br>
+                            // Add to document<br>
+                            document.body.appendChild(newDiv);<br><br>
+                            // Remove element<br>
+                            let oldDiv = document.getElementById("old-div");<br>
+                            oldDiv.parentNode.removeChild(oldDiv);
+                        </div>
+                        <button onclick="runCreatingDemo()">Run Creating Demo</button>
+                        <div class="example-output" id="creating-output">
+                            Click the button to create new elements below:
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="events" class="section" style="display:none">
+                <h2>Event Handling</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Event Listeners</h3>
+                        <div class="code-example">
+                            // Adding an event listener<br>
+                            let button = document.getElementById("myButton");<br>
+                            button.addEventListener("click", function() {<br>
+                            &nbsp;&nbsp;alert("Button was clicked!");<br>
+                            });<br><br>
+                            // Removing an event listener<br>
+                            function handleClick() {<br>
+                            &nbsp;&nbsp;console.log("Button clicked");<br>
+                            }<br>
+                            button.addEventListener("click", handleClick);<br>
+                            button.removeEventListener("click", handleClick);
+                        </div>
+                        <button id="demo-button">Click Me</button>
+                        <div class="example-output" id="event-output">
+                            Event responses will appear here.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Event Types</h3>
+                        <div class="code-example">
+                            // Mouse events<br>
+                            element.addEventListener("click", handleClick);<br>
+                            element.addEventListener("dblclick", handleDoubleClick);<br>
+                            element.addEventListener("mouseover", handleMouseOver);<br><br>
+                            // Keyboard events<br>
+                            element.addEventListener("keydown", handleKeyDown);<br>
+                            element.addEventListener("keyup", handleKeyUp);<br><br>
+                            // Form events<br>
+                            form.addEventListener("submit", handleSubmit);<br>
+                            input.addEventListener("change", handleChange);
+                        </div>
+                        <div class="interactive-demo">
+                            <p>Try these interactions:</p>
+                            <button onmouseover="handleMouseOver()">Hover Over Me</button>
+                            <input type="text" placeholder="Type here" onkeyup="handleKeyUp(event)">
+                            <div class="example-output" id="event-types-output"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Event Propagation</h3>
+                        <div class="code-example">
+                            // Event bubbling and capturing<br>
+                            outerDiv.addEventListener("click", function() {<br>
+                            &nbsp;&nbsp;console.log("Outer div clicked");<br>
+                            }, false); // false = bubbling phase (default)<br><br>
+                            innerDiv.addEventListener("click", function(event) {<br>
+                            &nbsp;&nbsp;console.log("Inner div clicked");<br>
+                            &nbsp;&nbsp;event.stopPropagation(); // Prevents bubbling<br>
+                            }, false);
+                        </div>
+                        <div class="interactive-demo">
+                            <div id="outer-div" style="padding: 20px; background: #e0e0e0; text-align: center;">
+                                <p>Outer Div</p>
+                                <div id="inner-div" style="padding: 20px; background: #c0c0c0; margin: 10px;">
+                                    <p>Inner Div</p>
+                                    <button id="propagation-button">Click Me</button>
+                                </div>
+                            </div>
+                            <div class="example-output" id="propagation-output"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>JavaScript Tutorial &copy; 2023</p>
+            <p>Practice and experiment with these examples to improve your JavaScript skills.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Section navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+        }
+        
+        // Basics demos
+        function runVariableDemo() {
+            let message = "Hello, World!";
+            const pi = 3.14159;
+            var count = 10;
+            
+            document.getElementById('variable-output').innerHTML = `
+                <p>Message: ${message}</p>
+                <p>PI: ${pi}</p>
+                <p>Count: ${count}</p>
+            `;
+        }
+        
+        function runDataTypesDemo() {
+            let name = "John";
+            let age = 30;
+            let isStudent = true;
+            let colors = ["red", "green", "blue"];
+            let person = {
+                firstName: "Jane",
+                lastName: "Doe"
+            };
+            
+            document.getElementById('datatypes-output').innerHTML = `
+                <p>Name: ${name} (${typeof name})</p>
+                <p>Age: ${age} (${typeof age})</p>
+                <p>Is Student: ${isStudent} (${typeof isStudent})</p>
+                <p>Colors: ${colors.join(', ')} (${typeof colors})</p>
+                <p>Person: ${JSON.stringify(person)} (${typeof person})</p>
+            `;
+        }
+        
+        function runOperatorsDemo() {
+            let sum = 5 + 3;
+            let product = 4 * 7;
+            let isEqual = (5 == "5");
+            let isStrictEqual = (5 === "5");
+            let andResult = (true && false);
+            let orResult = (true || false);
+            
+            document.getElementById('operators-output').innerHTML = `
+                <p>5 + 3 = ${sum}</p>
+                <p>4 * 7 = ${product}</p>
+                <p>5 == "5": ${isEqual}</p>
+                <p>5 === "5": ${isStrictEqual}</p>
+                <p>true && false: ${andResult}</p>
+                <p>true || false: ${orResult}</p>
+            `;
+        }
+        
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const operation = document.getElementById('operation').value;
+            
+            let result;
+            switch(operation) {
+                case 'add':
+                    result = num1 + num2;
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    break;
+                case 'divide':
+                    result = num2 !== 0 ? num1 / num2 : "Cannot divide by zero!";
+                    break;
+                default:
+                    result = "Invalid operation";
+            }
+            
+            document.getElementById('calc-output').textContent = `Result: ${result}`;
+        }
+        
+        // Functions demos
+        function runFunctionDemo() {
+            function greet(name) {
+                return "Hello, " + name + "!";
+            }
+            
+            let greeting = greet("Alice");
+            document.getElementById('function-output').textContent = greeting;
+        }
+        
+        function runArrowFunctionDemo() {
+            const multiply = (a, b) => a * b;
+            let result = multiply(5, 3);
+            
+            document.getElementById('arrow-function-output').textContent = `5 * 3 = ${result}`;
+        }
+        
+        function runCallbackDemo() {
+            function processArray(arr, callback) {
+                let result = [];
+                for (let i = 0; i < arr.length; i++) {
+                    result.push(callback(arr[i]));
+                }
+                return result;
+            }
+            
+            let numbers = [1, 2, 3, 4];
+            let squares = processArray(numbers, x => x * x);
+            
+            document.getElementById('callback-output').textContent = `Squares: ${squares.join(', ')}`;
+        }
+        
+        // DOM demos
+        function runSelectingDemo() {
+            let output = "This page contains: ";
+            output += document.getElementsByTagName('p').length + " paragraphs, ";
+            output += document.getElementsByTagName('button').length + " buttons, ";
+            output += document.querySelectorAll('.card').length + " cards.";
+            
+            document.getElementById('selecting-output').textContent = output;
+        }
+        
+        function runModifyingDemo() {
+            let element = document.getElementById('modifying-output');
+            element.textContent = "I've been changed!";
+            element.style.color = "blue";
+            element.style.fontSize = "20px";
+            element.classList.add('highlight');
+        }
+        
+        function runCreatingDemo() {
+            let outputDiv = document.getElementById('creating-output');
+            let newElement = document.createElement('div');
+            newElement.textContent = "New element created at " + new Date().toLocaleTimeString();
+            newElement.style.color = 'green';
+            newElement.style.marginTop = '10px';
+            outputDiv.appendChild(newElement);
+        }
+        
+        // Event handling demos
+        document.getElementById('demo-button').addEventListener('click', function() {
+            document.getElementById('event-output').textContent = "Button was clicked at " + new Date().toLocaleTimeString();
+        });
+        
+        function handleMouseOver() {
+            document.getElementById('event-types-output').textContent = "Mouse over event detected!";
+        }
+        
+        function handleKeyUp(event) {
+            document.getElementById('event-types-output').textContent = `Key released: ${event.key} (Key code: ${event.keyCode})`;
+        }
+        
+        // Event propagation demo
+        document.getElementById('outer-div').addEventListener('click', function() {
+            document.getElementById('propagation-output').textContent += "Outer div clicked\n";
+        });
+        
+        document.getElementById('inner-div').addEventListener('click', function() {
+            document.getElementById('propagation-output').textContent += "Inner div clicked\n";
+        });
+        
+        document.getElementById('propagation-button').addEventListener('click', function(event) {
+            document.getElementById('propagation-output').textContent += "Button clicked\n";
+            // Uncomment the next line to stop propagation
+            // event.stopPropagation();
+        });
+    </script>
+</body>
+</html>
