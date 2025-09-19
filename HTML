@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Code Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin: 25px 0 15px;
+            color: #2575fc;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+            color: #6a11cb;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .tag {
+            color: #f92672;
+        }
+        
+        .attribute {
+            color: #a6e22e;
+        }
+        
+        .value {
+            color: #ae81ff;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .example-output {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            color: #777;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML Code Reference</h1>
+            <p>Essential HTML elements with examples</p>
+        </header>
+        
+        <section>
+            <p class="intro">
+                This reference provides examples of common HTML elements, tags, and attributes. 
+                Use it as a guide when building your web pages.
+            </p>
+            
+            <h2>Basic HTML Structure</h2>
+            <div class="code-example">
+                <span class="tag">&lt;!DOCTYPE html&gt;</span><br>
+                <span class="tag">&lt;html</span> <span class="attribute">lang=</span><span class="value">"en"</span><span class="tag">&gt;</span><br>
+                <span class="tag">&lt;head&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attribute">charset=</span><span class="value">"UTF-8"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attribute">name=</span><span class="value">"viewport"</span> <span class="attribute">content=</span><span class="value">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Document Title<span class="tag">&lt;/title&gt;</span><br>
+                <span class="tag">&lt;/head&gt;</span><br>
+                <span class="tag">&lt;body&gt;</span><br>
+                &nbsp;&nbsp;<span class="comment">&lt;!-- Content goes here --&gt;</span><br>
+                <span class="tag">&lt;/body&gt;</span><br>
+                <span class="tag">&lt;/html&gt;</span>
+            </div>
+            
+            <h2>Common HTML Elements</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Headings</h3>
+                    <div class="code-example">
+                        <span class="tag">&lt;h1&gt;</span>Heading 1<span class="tag">&lt;/h1&gt;</span><br>
+                        <span class="tag">&lt;h2&gt;</span>Heading 2<span class="tag">&lt;/h2&gt;</span><br>
+                        <span class="tag">&lt;h3&gt;</span>Heading 3<span class="tag">&lt;/h3&gt;</span><br>
+                        <span class="tag">&lt;h4&gt;</span>Heading 4<span class="tag">&lt;/h4&gt;</span><br>
+                        <span class="tag">&lt;h5&gt;</span>Heading 5<span class="tag">&lt;/h5&gt;</span><br>
+                        <span class="tag">&lt;h6&gt;</span>Heading 6<span class="tag">&lt;/h6&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <h1 style="font-size: 2rem; margin: 5px 0;">Heading 1</h1>
+                        <h2 style="font-size: 1.5rem; margin: 5px 0;">Heading 2</h2>
+                        <h3 style="font-size: 1.25rem; margin: 5px 0;">Heading 3</h3>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Paragraphs & Links</h3>
+                    <div class="code-example">
+                        <span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span><br>
+                        <span class="tag">&lt;a</span> <span class="attribute">href=</span><span class="value">"https://example.com"</span><span class="tag">&gt;</span>This is a link<span class="tag">&lt;/a&gt;</span><br>
+                        <span class="tag">&lt;a</span> <span class="attribute">href=</span><span class="value">"#section"</span><span class="tag">&gt;</span>Internal link<span class="tag">&lt;/a&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <p>This is a paragraph.</p>
+                        <a href="#" style="color: #2575fc;">This is a link</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Lists</h3>
+                    <div class="code-example">
+                        <span class="comment">&lt;!-- Unordered List --&gt;</span><br>
+                        <span class="tag">&lt;ul&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Item 1<span class="tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Item 2<span class="tag">&lt;/li&gt;</span><br>
+                        <span class="tag">&lt;/ul&gt;</span><br>
+                        <br>
+                        <span class="comment">&lt;!-- Ordered List --&gt;</span><br>
+                        <span class="tag">&lt;ol&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>First item<span class="tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Second item<span class="tag">&lt;/li&gt;</span><br>
+                        <span class="tag">&lt;/ol&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <ul style="margin-left: 20px;">
+                            <li>Item 1</li>
+                            <li>Item 2</li>
+                        </ul>
+                        <ol style="margin-left: 20px;">
+                            <li>First item</li>
+                            <li>Second item</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Images</h3>
+                    <div class="code-example">
+                        <span class="tag">&lt;img</span> <span class="attribute">src=</span><span class="value">"image.jpg"</span> <span class="attribute">alt=</span><span class="value">"Description"</span><span class="tag">&gt;</span><br>
+                        <span class="tag">&lt;img</span> <span class="attribute">src=</span><span class="value">"image.jpg"</span> <span class="attribute">alt=</span><span class="value">"Description"</span> <span class="attribute">width=</span><span class="value">"500"</span> <span class="attribute">height=</span><span class="value">"300"</span><span class="tag">&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <img src="https://via.placeholder.com/150" alt="Placeholder image" style="max-width: 100%;">
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Forms</h3>
+                    <div class="code-example">
+                        <span class="tag">&lt;form</span> <span class="attribute">action=</span><span class="value">"/submit"</span> <span class="attribute">method=</span><span class="value">"post"</span><span class="tag">&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;label</span> <span class="attribute">for=</span><span class="value">"name"</span><span class="tag">&gt;</span>Name:<span class="tag">&lt;/label&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;input</span> <span class="attribute">type=</span><span class="value">"text"</span> <span class="attribute">id=</span><span class="value">"name"</span> <span class="attribute">name=</span><span class="value">"name"</span><span class="tag">&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;input</span> <span class="attribute">type=</span><span class="value">"submit"</span> <span class="attribute">value=</span><span class="value">"Submit"</span><span class="tag">&gt;</span><br>
+                        <span class="tag">&lt;/form&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <form>
+                            <label for="name">Name:</label><br>
+                            <input type="text" id="name" name="name" style="margin: 5px 0; padding: 5px; width: 100%;"><br>
+                            <input type="submit" value="Submit" style="margin-top: 10px; padding: 8px 16px; background: #2575fc; color: white; border: none; border-radius: 4px;">
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Tables</h3>
+                    <div class="code-example">
+                        <span class="tag">&lt;table&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;tr&gt;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;th&gt;</span>Header 1<span class="tag">&lt;/th&gt;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;th&gt;</span>Header 2<span class="tag">&lt;/th&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;/tr&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;tr&gt;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;td&gt;</span>Data 1<span class="tag">&lt;/td&gt;</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;td&gt;</span>Data 2<span class="tag">&lt;/td&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;/tr&gt;</span><br>
+                        <span class="tag">&lt;/table&gt;</span>
+                    </div>
+                    <div class="example-output">
+                        <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+                            <tr>
+                                <th style="border: 1px solid #ddd; padding: 8px; background: #f2f2f2;">Header 1</th>
+                                <th style="border: 1px solid #ddd; padding: 8px; background: #f2f2f2;">Header 2</th>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #ddd; padding: 8px;">Data 1</td>
+                                <td style="border: 1px solid #ddd; padding: 8px;">Data 2</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>Semantic HTML5 Elements</h2>
+            <div class="code-example">
+                <span class="tag">&lt;header&gt;</span><span class="comment">&lt;!-- Header content --&gt;</span><span class="tag">&lt;/header&gt;</span><br>
+                <span class="tag">&lt;nav&gt;</span><span class="comment">&lt;!-- Navigation links --&gt;</span><span class="tag">&lt;/nav&gt;</span><br>
+                <span class="tag">&lt;main&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;article&gt;</span><span class="comment">&lt;!-- Article content --&gt;</span><span class="tag">&lt;/article&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;section&gt;</span><span class="comment">&lt;!-- Section content --&gt;</span><span class="tag">&lt;/section&gt;</span><br>
+                <span class="tag">&lt;/main&gt;</span><br>
+                <span class="tag">&lt;aside&gt;</span><span class="comment">&lt;!-- Sidebar content --&gt;</span><span class="tag">&lt;/aside&gt;</span><br>
+                <span class="tag">&lt;footer&gt;</span><span class="comment">&lt;!-- Footer content --&gt;</span><span class="tag">&lt;/footer&gt;</span>
+            </div>
+        </section>
+        
+        <footer>
+            <p>HTML Reference Guide &copy; 2023</p>
+            <p>Practice and experiment with these elements to improve your HTML skills.</p>
+        </footer>
+    </div>
+</body>
+</html>
